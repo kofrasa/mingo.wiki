@@ -8,32 +8,43 @@ The main operator categories are defined below.
 - `query` - operators for matching documents during filtering
 
 
-## Adding User-defined Operators
-New operators can be added with the `Mingo.addOperators(type, f)` where
+## Adding Custom Operators
+Custom operators can be added with the `Mingo.addOperators(type, f)` where
 `type` is the category of operators to add and
 `f` is a function which provides access to some `Mingo` internals necessary for writing new operators, and returns an object of new operators.
 
 ```js
-Mingo.addOperator('query', function(m) {
+Mingo.addOperators('query', function(m) {
   return {
     '$between': function (selector, value, args) {
       return value >= args[0] && value <= args[1];
     }
+    // other operators here
   };
 });
 ```
 
-The object `m` passed to the function exposes necessary internal operations for writing new operators. The functions on the object are:
+The object *`m`* passed to the function exposes necessary internal operations for writing new operators. These are explained below.
 
+functions
+--------
 - `key()` - returns the id key field
-- `ops(type)` - return registered operators of the given type
+- `ops(type)` - return registered operators of the given category
 - `resolve(obj, selector)` - resolve the value of the selector on the given object
 - `computeValue(obj, expr, [selector])` - compute the value of the expression using the given object as context
+
+operator types
+--------------
+- `OP_QUERY`
+- `OP_GROUP`
+- `OP_AGGREGATE`
+- `OP_PIPELINE`
+- `OP_PROJECTION`
 
 ### Query Operators
 Query operator functions must have following the interface:
 
-`fn(selector, value, args)` : `{Boolean|Mingo.Query}`
+`fn(selector, value, args)`: `{Boolean|Mingo.Query}`
 
 - `selector` - raw string name of the selector (typically field name or dot separated)
 - `value` - resolved value of the selector for the current object
@@ -41,7 +52,7 @@ Query operator functions must have following the interface:
 
 The example above can be rewritten as:
 ```js
-Mingo.addOperator('query', function(m) {
+Mingo.addOperators('query', function(m) {
   return {
     '$between': function (selector, value, args) {
       var query = {};
@@ -55,7 +66,7 @@ Mingo.addOperator('query', function(m) {
 ### Group Operators
 Group operator functions must have the following interface:
 
-`fn(collection, expr)` : `{*}`
+`fn(collection, expr)`: `{*}`
 
 - `collection` - an array of values from the selected field of the current object
 - `expr` - unresolved right hand side expression of the operator
@@ -82,7 +93,7 @@ Pipeline stage operator functions must have the following interface
 ### Projection Operators
 Projection operator functions must have the following interface
 
-`fn(selector, value, expr)` : `{*}`
+`fn(selector, value, expr)`: `{*}`
 
 - `selector` - raw string name of the selector (typically field name or dot separated)
 - `value` - resolved value of the selector for the current object
