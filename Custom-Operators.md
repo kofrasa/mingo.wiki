@@ -52,7 +52,7 @@ Query operator functions must have following the interface:
 
 The example above can be rewritten as:
 ```js
-Mingo.addOperators('query', function(m) {
+Mingo.addOperators(Mingo.OP_QUERY, function(m) {
   return {
     '$between': function (selector, value, args) {
       var query = {};
