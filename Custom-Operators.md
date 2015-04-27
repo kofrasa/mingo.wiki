@@ -24,7 +24,10 @@ Mingo.addOperator('query', function(m) {
 ```
 
 ### Query Operators
-Query operator functions must have the interface `fn(selector, value, args): {Boolean|Mingo.Query}`
+Query operator functions must have the interface:
+
+`fn(selector, value, args): {Boolean|Mingo.Query}`
+
 - `selector` raw string name of the selector (typically field name or dot separated)
 - `value` resolved value of the field selector on the current object
 - `args` the right hand side value of the selector
@@ -37,3 +40,6 @@ Mingo.addOperator('$between', function (expr, value, args) {
   return new Mingo.Query(query);
 });
 ```
+
+### Group Operators
+Group operators have the interface:
