@@ -1,4 +1,3 @@
-## Custom Operators
 Mingo allows extending the standard set of operators with user-defined ones.
 
 The main operator categories are defined below.
