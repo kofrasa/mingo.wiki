@@ -10,7 +10,7 @@ The main operator categories are defined below.
 
 ## Adding User-defined Operators
 New operators can be added with the `Mingo.addOperators(type, f)` where
-`type` is the category of queries to added and
+`type` is the category of operators to add and
 `f` is a function which provides access to some `Mingo` internals necessary for writing new operators, and returns an object of new operators.
 
 ```js
