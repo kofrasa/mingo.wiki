@@ -23,8 +23,14 @@ Mingo.addOperator('query', function(m) {
 });
 ```
 
+The object `m` passed to the function exposes necessary internal operations for writing new operators. The functions on the object are:
+
+- `key()`
+- `resolve(obj, selector)`
+- `computeValue(obj, expr, selector)`
+
 ### Query Operators
-Query operator functions must have the interface:
+Query operator functions must have following the interface:
 
 `fn(selector, value, args): {Boolean|Mingo.Query}`
 
@@ -42,4 +48,27 @@ Mingo.addOperator('$between', function (expr, value, args) {
 ```
 
 ### Group Operators
-Group operators have the interface:
+Group operator functions must have the following interface:
+
+`fn(collection, expr): {*}`
+
+- `collection` an array of values from the selected field of the current object
+- `expr` unresolved right hand side expression of the operator
+
+
+### Aggregate Operators
+Aggregate operator functions must have the following interface:
+
+`fn(obj, expr): {*}`
+
+- `obj` current object from the collection
+- `expr` unresolved right hand side expression of the operator
+
+
+### Pipeline Operators
+Pipeline stage operator functions must have the following interface
+
+`fn(collection, expr): Array`
+
+- `collection` an array of values passed from the previous stage of the pipeline
+- `expr` unresolved right hand side expression of the operator
