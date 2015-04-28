@@ -42,5 +42,5 @@ Returns the non-matched objects as a collection from executing a `Mingo.Query` w
 ### Mingo.aggregate(collection, expressions)
 Performs aggregation operation using the aggregation pipeline.
 
-### Mingo.addOperators(type, f)
+### Mingo.addOperators(type, fn)
 Register new operators for the given operator category type
