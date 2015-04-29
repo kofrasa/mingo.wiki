@@ -56,7 +56,7 @@ Mingo.addOperators(Mingo.OP_QUERY, function(m) {
   return {
     '$between': function (selector, value, args) {
       var query = {};
-      query[expr] = {'$gte': args[0], '$lte': args[1]}
+      query[selector] = {'$gte': args[0], '$lte': args[1]}
       return new Mingo.Query(query);
     }
   };
