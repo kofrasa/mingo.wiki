@@ -71,6 +71,24 @@ Group operator functions must have the following interface:
 - `collection` - an array of values from the selected field of the current object
 - `expr` - unresolved right hand side expression of the operator
 
+```js
+Mingo.addOperators(Mingo.OP_GROUP, function (m) {
+  return {
+    '$stddev': function (collection, expr) {
+      var result = Mingo.aggregate(collection, [{$group: {avg: {$avg: expr}}}]);
+      var avg = result[0].avg;
+      var diffs = _.map(collection, function (item) {
+        var v = m.computeValue(item, expr) - avg;
+        return v * v
+      });
+      var variance = _.reduce(diffs, function (memo, val) {
+          return memo + val
+        }, 0) / diffs.length;
+      return Math.sqrt(variance);
+    }
+  };
+});
+```
 
 ### Aggregate Operators
 Aggregate operator functions must have the following interface:
@@ -89,6 +107,17 @@ Pipeline stage operator functions must have the following interface
 - `collection` - an array of values passed from the previous stage of the pipeline
 - `expr` - unresolved right hand side expression of the operator
 
+```js
+Mingo.addOperators(Mingo.OP_PIPELINE, function (m) {
+  return {
+    '$pluck': function (collection, expr) {
+      return collection.map(function (item) {
+        return m.resolve(item, expr);
+      });
+    }
+  };
+});
+```
 
 ### Projection Operators
 Projection operator functions must have the following interface
