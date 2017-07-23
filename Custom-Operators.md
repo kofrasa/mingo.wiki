@@ -28,7 +28,7 @@ The object *`m`* passed to the function exposes necessary internal operations fo
 
 functions
 --------
-- `key()` - returns the id key field
+- `idKey()` - returns the id key field (>= `v1.3.0`)
 - `ops(type)` - return registered operators of the given category
 - `resolve(obj, selector)` - resolve the value of the selector on the given object
 - `computeValue(obj, expr, [selector])` - compute the value of the expression using the given object as context
