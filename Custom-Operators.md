@@ -14,7 +14,7 @@ Custom operators can be added with the `Mingo.addOperators(type, f)` where
 `f` is a function which returns an object of new operators.
 
 ```js
-Mingo.addOperators(mingo.OP_QUERY, function(m) {
+Mingo.addOperators(mingo.OP_QUERY, function(_) {
   return {
     '$between': function (selector, value, args) {
       return value >= args[0] && value <= args[1];
@@ -51,13 +51,13 @@ Group operator functions must have the following interface:
 - `expr` - unresolved right hand side expression of the operator
 
 ```js
-mingo.addOperators(mingo.OP_GROUP, function (m) {
+mingo.addOperators(mingo.OP_GROUP, function (_) {
   return {
     '$stddev': function (collection, expr) {
       var result = mingo.aggregate(collection, [{$group: {avg: {$avg: expr}}}]);
       var avg = result[0].avg;
       var diffs = _.map(collection, function (item) {
-        var v = m.computeValue(item, expr) - avg;
+        var v = _.computeValue(item, expr) - avg;
         return v * v
       });
       var variance = _.reduce(diffs, function (memo, val) {
@@ -75,7 +75,7 @@ Aggregate operator functions must have the following interface:
 `fn(obj, expr)`: `{*}`
 
 - `obj` - current object from the collection
-- `expr` - unresolved right hand side expression of the operator
+- `expr` - unresolved expression value of the operator
 
 
 ### Pipeline Operators
@@ -84,14 +84,14 @@ Pipeline stage operator functions must have the following interface
 `fn(collection, expr)`: `Array`
 
 - `collection` - an array of values passed from the previous stage of the pipeline
-- `expr` - unresolved right hand side expression of the operator
+- `expr` - unresolved expression value of the operator
 
 ```js
-mingo.addOperators(mingo.OP_PIPELINE, function (m) {
+mingo.addOperators(mingo.OP_PIPELINE, function (_) {
   return {
     '$pluck': function (collection, expr) {
       return collection.map(function (item) {
-        return m.resolve(item, expr);
+        return _.resolve(item, expr);
       });
     }
   };
@@ -103,6 +103,6 @@ Projection operator functions must have the following interface
 
 `fn(selector, value, expr)`: `{*}`
 
-- `selector` - raw string name of the selector (typically field name or dot separated)
-- `value` - resolved value of the selector for the current object
-- `expr` - unresolved right hand side expression of the operator
+- `selector` - raw string name of the selector (field name or dot separated field path)
+- `value` - resolved current object value for the given selector (`lhs`)
+- `expr` - unresolved right hand side expression of the selector (`rhs`)
