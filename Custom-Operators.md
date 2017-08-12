@@ -1,17 +1,17 @@
-Mingo allows extending the standard set of operators with user-defined ones.
+Mingo supports adding custom operators.
 
 The main operator categories are defined below.
-- OP_EXPRESSION - expression operators used in the aggregation pipeline stage
-- OP_GROUP - accumulator operators used within the `$group` aggregation stage
-- OP_PIPELINE - aggregation pipeline stage operators
-- OP_PROJECTION - projection operators used only within the `$project` aggregation stage
-- OP_QUERY - operators for matching documents during filtering
+- `OP_EXPRESSION` - expression operators used in the aggregation pipeline stage
+- `OP_GROUP` - accumulator operators used within the `$group` aggregation stage
+- `OP_PIPELINE` - aggregation pipeline stage operators
+- `OP_PROJECTION` - projection operators used in the `$project` aggregation stage
+- `OP_QUERY` - operators for matching documents during filtering
 
 
 ## Adding Custom Operators
 Custom operators can be added with the `Mingo.addOperators(type, f)` where
 `type` is the category of operators to add and
-`f` is a function which provides access to some `Mingo` internals necessary for writing new operators, and returns an object of new operators.
+`f` is a function which returns an object of new operators.
 
 ```js
 Mingo.addOperators(mingo.OP_QUERY, function(m) {
@@ -24,14 +24,14 @@ Mingo.addOperators(mingo.OP_QUERY, function(m) {
 });
 ```
 
-The object *`m`* passed to the function exposes necessary internal operations for writing new operators. These are explained below.
+The object *`_`* passed to the function provides access to `mingo` internals useful for writing operators. These are explained below.
 
 functions
 --------
 - `idKey()` - returns the id key field (>= `v1.3.0`)
 - `ops(type)` - return registered operators of the given operator class `OP_XXX`
 - `resolve(obj, selector)` - resolve the value of the selector on the given object
-- `computeValue(obj, expr, [selector])` - compute the value of the expression using the given object as context
+- `computeValue(obj, expr, [selector])` - compute the value of the expression for a given object
 
 ### Query Operators
 Query operator functions must have following the interface:
