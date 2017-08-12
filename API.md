@@ -3,7 +3,7 @@ Creates a `Mingo.Query` object with the given query criteria
 - `test(obj)` Returns true if the object passes the query criteria, otherwise false.
 - `find(collection, [projection])` Performs a query on a collection and returns a `Mingo.Cursor` object.
 - `remove(collection)` Remove matching documents from the collection and return the remainder
-- `stream()` Return a `Mingo.Stream` to filter and transform JSON objects from a readable stream. *_NodeJS only_*
+- `stream()` Return a `Mingo.Stream` to filter and transform JSON objects from a readable stream. Use via [mingo-stream](https://www.npmjs.com/package/mingo-stream)
 
 ### Mingo.Aggregator(expressions)
 Creates a `Mingo.Aggregator` object with a collection of aggregation pipeline expressions
