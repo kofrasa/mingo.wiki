@@ -1,7 +1,8 @@
 Mingo supports adding custom operators.
 
 The main operator categories are defined below.
-- `OP_EXPRESSION` - expression operators used in the aggregation pipeline stage
+- <strike>`OP_AGGREGATE` - expression operators used in the aggregation pipeline stage.</strike> `1.x.x`
+- `OP_EXPRESSION` - expression operators used in the aggregation pipeline stage. >= `2.0.0`
 - `OP_GROUP` - accumulator operators used within the `$group` aggregation stage
 - `OP_PIPELINE` - aggregation pipeline stage operators
 - `OP_PROJECTION` - projection operators used in the `$project` aggregation stage
