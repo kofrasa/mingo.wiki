@@ -1,11 +1,11 @@
 Mingo allows extending the standard set of operators with user-defined ones.
 
 The main operator categories are defined below.
-- `aggregation` - operators used within the phases of the aggregation pipeline
-- `group` - accumulator operators used only within the `$group` aggregation stage
-- `pipeline` - aggregation pipeline stage operators
-- `projection` - projection operators used only within the `$project` aggregation stage
-- `query` - operators for matching documents during filtering
+- OP_EXPRESSION - expression operators used in the aggregation pipeline stage
+- OP_GROUP - accumulator operators used within the `$group` aggregation stage
+- OP_PIPELINE - aggregation pipeline stage operators
+- OP_PROJECTION - projection operators used only within the `$project` aggregation stage
+- OP_QUERY - operators for matching documents during filtering
 
 
 ## Adding Custom Operators
@@ -14,7 +14,7 @@ Custom operators can be added with the `Mingo.addOperators(type, f)` where
 `f` is a function which provides access to some `Mingo` internals necessary for writing new operators, and returns an object of new operators.
 
 ```js
-Mingo.addOperators('query', function(m) {
+Mingo.addOperators(mingo.OP_QUERY, function(m) {
   return {
     '$between': function (selector, value, args) {
       return value >= args[0] && value <= args[1];
@@ -29,39 +29,18 @@ The object *`m`* passed to the function exposes necessary internal operations fo
 functions
 --------
 - `idKey()` - returns the id key field (>= `v1.3.0`)
-- `ops(type)` - return registered operators of the given category
+- `ops(type)` - return registered operators of the given operator class `OP_XXX`
 - `resolve(obj, selector)` - resolve the value of the selector on the given object
 - `computeValue(obj, expr, [selector])` - compute the value of the expression using the given object as context
-
-operator types
---------------
-- `OP_QUERY`
-- `OP_GROUP`
-- `OP_AGGREGATE`
-- `OP_PIPELINE`
-- `OP_PROJECTION`
 
 ### Query Operators
 Query operator functions must have following the interface:
 
-`fn(selector, value, args)`: `{Boolean|Mingo.Query}`
+`fn(selector, value, args)`: `{Boolean}`
 
 - `selector` - raw string name of the selector (typically field name or dot separated)
 - `value` - resolved value of the selector for the current object
 - `args` - the right hand side value of the selector
-
-The example above can be rewritten as:
-```js
-Mingo.addOperators(Mingo.OP_QUERY, function(m) {
-  return {
-    '$between': function (selector, value, args) {
-      var query = {};
-      query[selector] = {'$gte': args[0], '$lte': args[1]}
-      return new Mingo.Query(query);
-    }
-  };
-});
-```
 
 ### Group Operators
 Group operator functions must have the following interface:
@@ -72,10 +51,10 @@ Group operator functions must have the following interface:
 - `expr` - unresolved right hand side expression of the operator
 
 ```js
-Mingo.addOperators(Mingo.OP_GROUP, function (m) {
+mingo.addOperators(mingo.OP_GROUP, function (m) {
   return {
     '$stddev': function (collection, expr) {
-      var result = Mingo.aggregate(collection, [{$group: {avg: {$avg: expr}}}]);
+      var result = mingo.aggregate(collection, [{$group: {avg: {$avg: expr}}}]);
       var avg = result[0].avg;
       var diffs = _.map(collection, function (item) {
         var v = m.computeValue(item, expr) - avg;
@@ -108,7 +87,7 @@ Pipeline stage operator functions must have the following interface
 - `expr` - unresolved right hand side expression of the operator
 
 ```js
-Mingo.addOperators(Mingo.OP_PIPELINE, function (m) {
+mingo.addOperators(mingo.OP_PIPELINE, function (m) {
   return {
     '$pluck': function (collection, expr) {
       return collection.map(function (item) {
