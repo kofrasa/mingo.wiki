@@ -20,8 +20,8 @@ Creates a `Mingo.Cursor` object which holds the result of applying the query ove
 - `sort(modifier)` Returns results ordered according to a sort specification.
 - `next()` Returns the next document in a cursor.
 - `hasNext()` Returns true if the cursor has documents and can be iterated.
-- `max(expression)` Specifies an exclusive upper index bound for a cursor
-- `min(expression)` Specifies an inclusive lower index bound for a cursor.
+- <strike>`max(expression)` Specifies an exclusive upper index bound for a cursor.</strike>
+- <strike>`min(expression)` Specifies an inclusive lower index bound for a cursor.</strike>
 - `map(callback)` Applies a function to each document in a cursor and collects the return values in an array.
 - `forEach(callback)` Applies a JavaScript function for every document in a cursor.
 
