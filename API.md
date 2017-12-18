@@ -8,7 +8,7 @@ Creates a `Mingo.Query` object with the given query criteria
 ### Aggregator(expressions)
 Creates a `Aggregator` object with a collection of aggregation pipeline expressions
 - `run(sequence [,query])` Apply the pipeline operations over the sequence
-- `stream(sequence [,query])` Returns an iterator object for processing pipeline results lazily
+- `stream(sequence [,query])` Returns an iterator object for processing pipeline results lazily. `>=2.1.0`
 
 ### Cursor(collection, query [,projection])
 Creates a `Cursor` object which holds the result of applying the query over the collection
