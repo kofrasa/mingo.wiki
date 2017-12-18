@@ -33,7 +33,7 @@ This is available as a separate library [mingo-stream](https://github.com/kofras
 As of `v2.1.0` query evaluation is done lazily under the hood and can be streamed efficiently.
 Inputs to `Query` and `Aggregator` can be iterator objects with signature `Object{next:Function}` to create a whole lazy chain from start to finish.
 
-Transforming operators such as (`$sort`,`$group` etc) processing the whole backing sequence and return a new lazy object that yields the new results. This means at certain points in the pipeline the entire source may be realized iff the operator in use requires it.
+Transforming operators such as (`$sort`,`$group` etc) processes the whole backing sequence and return a new lazy object that yields the new results. This means at certain points in the pipeline the entire source may be realized iff the operator in use requires it. This is still done lazily and not at query construction time.
 
 _This library is not necessary unless streaming the inputs from a file to `mingo`_
 
