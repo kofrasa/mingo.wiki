@@ -5,7 +5,7 @@ Creates a `Mingo.Query` object with the given query criteria
 - `remove(collection)` Remove matching documents from the collection and return the remainder
 - `stream()` Return a `Stream` to filter and transform JSON objects from a _NodeJs_ readable stream. Use via [mingo-stream](https://www.npmjs.com/package/mingo-stream)
 
-### Aggregator(expressions)
+### Aggregator(pipeline)
 Creates a `Aggregator` object with a collection of aggregation pipeline expressions
 - `run(sequence [,query])` Apply the pipeline operations over the sequence
 - `stream(sequence [,query])` Returns an iterator object for processing pipeline results lazily. `>= v2.1.0`
@@ -40,7 +40,7 @@ _This library is not necessary unless streaming the inputs from a file to `mingo
 ### CollectionMixin
 A mixin object for `Backbone.Collection` which adds `query()` and `aggregate()` methods
 - `query(criteria)` Performs a query on the collection and returns a `Mingo.Cursor` object.
-- `aggregate(expressions)` Performs aggregation operation using the aggregation pipeline.
+- `aggregate(pipeline)` Performs aggregation operation using the aggregation pipeline.
 
 ### find(collection, criteria [,projection])
 Performs a query on a collection and returns a `Mingo.Cursor` object.
@@ -48,7 +48,7 @@ Performs a query on a collection and returns a `Mingo.Cursor` object.
 ### remove(collection, criteria)
 Returns the non-matched objects as a collection from executing a `Query` with the given criteria
 
-### aggregate(collection, expressions)
+### aggregate(collection, pipeline)
 Shorthand for `(new Aggregator(pipeline)).run(sequence)`
 
 ### addOperators(type, fn)
