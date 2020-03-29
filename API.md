@@ -1,12 +1,11 @@
-### Query(criteria [,projection])
-Creates a `Mingo.Query` object with the given query criteria
+### Query(criteria)
+Creates a `Query` object with the given query criteria
 - `test(obj)` Returns true if the object passes the query criteria, otherwise false.
 - `find(collection [,projection])` Performs a query on a collection and returns a `Cursor` object.
 - `remove(collection)` Remove matching documents from the collection and return the remainder
-- `stream()` Return a `Stream` to filter and transform JSON objects from a _NodeJs_ readable stream. Use via [mingo-stream](https://www.npmjs.com/package/mingo-stream)
 
 ### Aggregator(pipeline)
-Creates a `Aggregator` object with a collection of aggregation pipeline expressions
+Creates an `Aggregator` object with a collection of aggregation pipeline expressions
 - `run(sequence [,query])` Apply the pipeline operations over the sequence
 - `stream(sequence [,query])` Returns an iterator object for processing pipeline results lazily. `>= v2.1.0`
 
@@ -27,6 +26,8 @@ Creates a `Cursor` object which holds the result of applying the query over the 
 - `forEach(callback)` Applies a JavaScript function for every document in a cursor.
 
 ### Stream(query [,options]) - _NodeJS only_
+**[Deprecated]**
+
 A Transform stream that can be piped from/to any readable/writable JSON stream.
 This is available as a separate library [mingo-stream](https://github.com/kofrasa/mingo-stream)
 
@@ -39,7 +40,7 @@ _This library is not necessary unless streaming the inputs from a file to `mingo
 
 ### CollectionMixin
 A mixin object for `Backbone.Collection` which adds `query()` and `aggregate()` methods
-- `query(criteria)` Performs a query on the collection and returns a `Mingo.Cursor` object.
+- `query(criteria)` Performs a query on the collection and returns a `Cursor` object.
 - `aggregate(pipeline)` Performs aggregation operation using the aggregation pipeline.
 
 ### find(collection, criteria [,projection])
