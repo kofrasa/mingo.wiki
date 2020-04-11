@@ -1,24 +1,41 @@
-Mingo supports adding custom operators.
-
-The main operator categories are defined below.
-- ~`OP_AGGREGATE` - expression operators used in the aggregation pipeline stage.~ 
-- `OP_EXPRESSION` - expression operators used in the aggregation pipeline stage. Since `2.0.0`
-- ~`OP_GROUP` - accumulator operators used with `$group` and other aggregation pipeline stages.~
-- `OP_ACCUMULATOR` - accumulator operators used with `$group` and other aggregation pipeline stages. Since `3.0.0`
-- `OP_PIPELINE` - aggregation pipeline stage operators
-- `OP_PROJECTION` - projection operators used in the `$project` aggregation stage
-- `OP_QUERY` - operators for matching documents during filtering
-
-
 ## Adding Custom Operators
 Custom operators can be added with the `addOperators(type, f)` where
-`type` is the category of operators to add and
-`f` is a function which returns an object of new operators.
+`type` is the kind of operators to add and `f` is a function which returns an object of new operators.
+
+The function `f` accepts an object which includes helper functions most useful for writing new operators. This is a convenience to avoid having to explicitly import them. These are explained below.
+
+### Helpers
+
+The helpers include these methods
+
+- `resolve(obj: object, selector: string): any` - resolve the value of the selector on the given object
+- `computeValue(obj: object, expr: any, operator: string, options: Options): any` - compute the value of the operator expression for a given object
+
+### OperatorType
+
+This defines the different kind of operator groups
+
+- `ACCUMULATOR`
+- `EXPRESSION`
+- `PIPELINE`
+- `PROJECTION`
+- `QUERY`
+
+### Query Operators
+
+`function(selector: string, lhs: any, rhs: any, options: Options): boolean`
+
+- `selector` - raw string name of the selector (typically field name or dot separated)
+- `lhs` - resolved value of the selector for the current object
+- `rhs` - the right hand side value of the selector
+- `options` - options to function from root object
+
+Example:
 
 ```js
-import { addOperators, OP_QUERY } from 'mingo'
+import { addOperators, OperatorType } from 'mingo/core'
 
-addOperators(QUERY, function(_) {
+addOperators(OperatorType.QUERY, function(_) {
   return {
     '$between': function (selector, value, args) {
       return value >= args[0] && value <= args[1];
@@ -28,58 +45,35 @@ addOperators(QUERY, function(_) {
 });
 ```
 
-The object passed to the function provides access to internal functions useful for writing operators. This is a convenience to avoid having to explicitly import them. These are explained below.
-
-### Functions
-
-- `idKey()` - returns the id key field (>= `v1.3.0`)
-- ~`ops(type)`~ - return registered operators of the given operator class `OP_XXX`
-- `getOperator(cls: OperatorClass, operatorName: string): Callback<any>` - return the defined operator function for `name` from the given operator class.
-- `resolve(obj: object, selector: string): any` - resolve the value of the selector on the given object
-- `resolveGraph(obj: object, selector: string): object` - resolve the object graph of the selector on the given object
-- `computeValue(obj: object, expr, [operator|field]): any` - compute the value of the expression for a given object
-
-### Types
-
-- `OperatorClass` : `OP_ACCUMULATOR | OP_EXPRESSION | OP_PIPELINE | OP_PROJECTION | OP_QUERY`
-
-### Query Operators
-
-Query operator functions must have following the interface:
-
-`function(selector: string, lhs: any, rhs: any): boolean`
-
-- `selector` - raw string name of the selector (typically field name or dot separated)
-- `lhs` - resolved value of the selector for the current object
-- `rhs` - the right hand side value of the selector
-
 ### Accumulator Operators
-Accumulator operator functions must have the following interface:
 
-`function(collection: any[], expr: any): any`
+`function(collection: any[], expr: any, options: Options): any`
 
 - `collection` - an array of values from the selected field of the current object
 - `expr` - unresolved right hand side expression of the operator
+- `options` - options to function from root object
+
+Example:
 
 ```js
-import { aggregate, addOperators, useOperators, OP_ACCUMULATOR, enableSystemOperators } from 'mingo'
+import { addOperators, useOperators, OperatorType } from 'mingo/core'
 import { $group } from 'mingo/operators/pipeline'
 import { $avg } from 'mingo/operators/accumulators'
 
 // ensure that the operators used are registered. 
-useOperators(OP_ACCUMULATOR, { $avg })
-useOperators(OP_PIPELINE, { $group })
+useOperators(OperatorType.ACCUMULATOR, { $avg })
+useOperators(OperatorType.PIPELINE, { $group })
 
 // alternative enable all system operators with 'enableSystemOperators()'
 // Note that this makes bundle sizes bigger because it includes all defined operators
 
-addOperators(OP_ACCUMULATOR, function (_) {
+addOperators(OperatorType.ACCUMULATOR, function (m) {
   return {
-    '$stddev': function (collection, expr) {
+    '$stddev': function (collection, expr, options) {
       var result = aggregate(collection, [{$group: {avg: {$avg: expr}}}]);
       var avg = result[0].avg;
       var diffs = collection.map(function (item) {
-        var v = _.computeValue(item, expr) - avg;
+        var v = m.computeValue(item, expr, null, options) - avg;
         return v * v
       });
       var variance = diffs.reduce((memo, val) => memo + val, 0) / diffs.length
@@ -90,30 +84,31 @@ addOperators(OP_ACCUMULATOR, function (_) {
 ```
 
 ### Aggregate Operators
-Aggregate operator functions must have the following interface:
 
-`function(obj: object, expr: any): any`
+`function(obj: object, expr: any, options: Options): any`
 
 - `obj` - current object from the collection
 - `expr` - unresolved expression value of the operator
-
+- `options` - options to function from root object
 
 ### Pipeline Operators
-Pipeline stage operator functions must have the following interface
 
-`function(collection: Iterator, expr: any): Iterator`
+`function(collection: Iterator, expr: any, options: Options): Iterator`
 
 - `collection` - an iterator of objects provided to initial stage or from preceding stage of the pipeline
 - `expr` - unresolved expression value of the operator
+- `options` - options to function from root object
+
+Example:
 
 ```js
-import { addOperators, OP_PIPELINE } from 'mingo'
+import { addOperators, OperatorType } from 'mingo/core'
 
-addOperators(OP_PIPELINE, function (_) {
+addOperators(OperatorType.PIPELINE, function (m) {
   return {
     '$pluck': function (collection, expr) {
       return collection.map(function (item) {
-        return _.resolve(item, expr);
+        return m.resolve(item, expr);
       });
     }
   };
@@ -121,10 +116,10 @@ addOperators(OP_PIPELINE, function (_) {
 ```
 
 ### Projection Operators
-Projection operator functions must have the following interface
 
-`function(selector: string, value: any, expr: any): any`
+`function(selector: string, value: any, expr: any, options: Options): any`
 
 - `selector` - raw string name of the selector (field name or dot separated field path)
 - `value` - resolved current object value for the given selector (`lhs`)
 - `expr` - unresolved right hand side expression of the selector (`rhs`)
+- `options` - options to function from root object.
