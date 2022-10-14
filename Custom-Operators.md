@@ -1,4 +1,4 @@
-## Custom Operators
+## Adding Custom Operators
 Custom operators can be added with the [useOperators(type, operatorMap)](http://kofrasa.net/mingo/modules/core.html#useOperators) where
 `type` is the kind of operators to add and `operatorMap` is record of string name  key (with `$` prefix) mapped to the function implementation of the specific operator type.
 
@@ -12,3 +12,9 @@ Each operator type function has a different signature and must be registered wit
 - [PipelineOperator](http://kofrasa.net/mingo/modules/core.html#PipelineOperator)
 - [WindowOperator](http://kofrasa.net/mingo/modules/core.html#WindowOperator)
 - [QueryOperator](http://kofrasa.net/mingo/modules/core.html#QueryOperator)
+
+Pre-loaded operators defined [here](https://github.com/kofrasa/mingo/blob/master/src/init/basic.ts) cannot be overridden. These include;
+- All [query](http://kofrasa.net/mingo/modules/operators_query.html) operators.
+- All [projection](http://kofrasa.net/mingo/modules/operators_projection.html) operators.
+- Expression operators for [boolean](http://kofrasa.net/mingo/modules/operators_expression_boolean.html) and [comparison](http://kofrasa.net/mingo/modules/operators_expression_comparison.html).
+- Pipeline [operators](http://kofrasa.net/mingo/modules/operators_pipeline.html); `$project`, `$skip`, `$limit`, and `$sort`.
