@@ -4,8 +4,6 @@ Custom operators can be added with the [useOperators(type, operatorMap)](http://
 
 Once an operator name has been registered the function referenced cannot be replaced. This ensures that behaviour of operators remain consistent at runtime.
 
-### Operators
-
 Each operator type function has a different signature and must be registered with the correct type.
 
 - [AccumulatorOperator](http://kofrasa.net/mingo/modules/core.html#AccumulatorOperator)
