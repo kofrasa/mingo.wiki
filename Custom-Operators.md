@@ -6,15 +6,15 @@ Once an operator has been registered the function referenced cannot be replaced.
 
 Each operator type function has a different signature and must be registered correctly otherwise the result will be unexpected.
 
-- [AccumulatorOperator](http://kofrasa.net/mingo/modules/core.html#AccumulatorOperator)
-- [ExpressionOperator](http://kofrasa.net/mingo/modules/core.html#ExpressionOperator)
-- [ProjectionOperator](http://kofrasa.net/mingo/modules/core.html#ProjectionOperator)
-- [PipelineOperator](http://kofrasa.net/mingo/modules/core.html#PipelineOperator)
-- [WindowOperator](http://kofrasa.net/mingo/modules/core.html#WindowOperator)
-- [QueryOperator](http://kofrasa.net/mingo/modules/core.html#QueryOperator)
+- [AccumulatorOperator](http://kofrasa.github.io/mingo/modules/core.html#AccumulatorOperator)
+- [ExpressionOperator](http://kofrasa.github.io/mingo/modules/core.html#ExpressionOperator)
+- [ProjectionOperator](http://kofrasa.github.io/mingo/modules/core.html#ProjectionOperator)
+- [PipelineOperator](http://kofrasa.github.io/mingo/modules/core.html#PipelineOperator)
+- [WindowOperator](http://kofrasa.github.io/mingo/modules/core.html#WindowOperator)
+- [QueryOperator](http://kofrasa.github.io/mingo/modules/core.html#QueryOperator)
 
 Pre-loaded operators defined [here](https://github.com/kofrasa/mingo/blob/master/src/init/basic.ts) cannot be overridden. These include;
-- All [query](http://kofrasa.net/mingo/modules/operators_query.html) operators.
-- All [projection](http://kofrasa.net/mingo/modules/operators_projection.html) operators.
-- Expression operators for [boolean](http://kofrasa.net/mingo/modules/operators_expression_boolean.html) and [comparison](http://kofrasa.net/mingo/modules/operators_expression_comparison.html).
-- Pipeline [operators](http://kofrasa.net/mingo/modules/operators_pipeline.html); `$project`, `$skip`, `$limit`, and `$sort`.
+- All [query](http://kofrasa.github.io/mingo/modules/operators_query.html) operators.
+- All [projection](http://kofrasa.github.io/mingo/modules/operators_projection.html) operators.
+- Expression operators for [boolean](http://kofrasa.github.io/mingo/modules/operators_expression_boolean.html) and [comparison](http://kofrasa.github.io/mingo/modules/operators_expression_comparison.html).
+- Pipeline [operators](http://kofrasa.github.io/mingo/modules/operators_pipeline.html); `$project`, `$skip`, `$limit`, and `$sort`.
