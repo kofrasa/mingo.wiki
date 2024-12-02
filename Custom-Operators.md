@@ -1,5 +1,5 @@
 ## Adding Custom Operators
-Custom operators can be added with the [useOperators(type, operatorMap)](http://kofrasa.net/mingo/modules/core.html#useOperators) where
+Custom operators can be added with the [useOperators(type, operatorMap)](http://kofrasa.github.io/mingo/modules/core.html#useOperators) where
 `type` is the kind of operators to add, and `operatorMap` is mapping of function names beginning with `$` to their implementations for the specific operator type.
 
 Once an operator has been registered the function referenced cannot be replaced. This ensures that behaviour of `mingo` remain consistent at runtime.
